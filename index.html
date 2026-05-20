@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QuizSphere - Modern Interactive Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg"></div>
+
+<!-- Floating Decorations -->
+<div class="floating-decoration" style="top: 10%; left: 5%;">⭐</div>
+<div class="floating-decoration" style="top: 20%; right: 8%;">⚡</div>
+<div class="floating-decoration" style="top: 50%; left: 3%;">🏆</div>
+<div class="floating-decoration" style="top: 60%; right: 5%;">❓</div>
+<div class="floating-decoration" style="top: 80%; left: 10%;">✨</div>
+<div class="floating-decoration" style="top: 30%; right: 12%;">🎯</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-logo">🎯 QuizSphere</div>
+  <div class="navbar-nav">
+    <a href="#home">Home</a>
+    <a href="#quizzes">Quizzes</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="navbar-right">
+    <div class="navbar-stats">
+      <div class="stat-item">
+        <div class="stat-value">487</div>
+        <div class="stat-label">XP</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Streak</div>
+      </div>
+    </div>
+    <div class="profile-icon">👤</div>
+  </div>
+</nav>
+
+<!-- Main Content Wrapper -->
+<div class="content-wrapper">
+  <!-- Category Pills -->
+  <div class="category-pills" id="category-pills">
+    <div class="category-pill">🌍 Science</div>
+    <div class="category-pill">💻 Tech</div>
+    <div class="category-pill">⚽ Sports</div>
+    <div class="category-pill">🎬 Movies</div>
+    <div class="category-pill">📚 General Knowledge</div>
+  </div>
+
+  <!-- Left Sidebar -->
+  <div class="left-sidebar" id="left-sidebar">
+    <div class="sidebar-card">
+      <h3>🏅 Leaderboard</h3>
+      <div class="leaderboard-item">
+        <span class="leaderboard-rank">1.</span>
+        <span class="leaderboard-name">Anushka</span>
+        <span class="leaderboard-score">2840</span>
+      </div>
+      <div class="leaderboard-item">
+        <span class="leaderboard-rank">2.</span>
+        <span class="leaderboard-name">Shreyas</span>
+        <span class="leaderboard-score">2720</span>
+      </div>
+      <div class="leaderboard-item">
+        <span class="leaderboard-rank">3.</span>
+        <span class="leaderboard-name">Zainab</span>
+        <span class="leaderboard-score">2580</span>
+      </div>
+      <div class="leaderboard-item">
+        <span class="leaderboard-rank">4.</span>
+        <span class="leaderboard-name">Rishabh</span>
+        <span class="leaderboard-score">2450</span>
+      </div>
+      <div class="leaderboard-item">
+        <span class="leaderboard-rank">5.</span>
+        <span class="leaderboard-name">You</span>
+        <span class="leaderboard-score">1890</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="daily-challenge">
+        <div class="daily-challenge-title">⭐ Daily Challenge</div>
+        <div>Score 100+ points today to unlock the reward!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center Content -->
+  <div class="center-content">
+    <div class="app">
+      <!-- TOPIC SCREEN -->
+      <div id="topic-screen" class="screen active">
+        <div class="hero">
+          <h1>🎯 QuizSphere</h1>
+          <p>Challenge yourself with amazing quizzes</p>
+        </div>
+        
+        <div class="topic-buttons">
+          <button class="topic-btn" onclick="startQuiz('gk')">🌍 General Knowledge</button>
+          <button class="topic-btn" onclick="startQuiz('math')">🧮 Mental Math</button>
+          <button class="topic-btn" onclick="startQuiz('iq')">🧠 IQ Challenge</button>
+        </div>
+      </div>
+
+      <!-- QUIZ SCREEN -->
+      <div id="quiz-screen" class="screen">
+        <div class="stat-cards-container" id="stat-cards-container">
+          <div class="stat-card">
+            <div class="stat-card-icon">🔥</div>
+            <div class="stat-card-value" id="streak-display">0</div>
+            <div class="stat-card-label">Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">⭐</div>
+            <div class="stat-card-value" id="accuracy-display">0%</div>
+            <div class="stat-card-label">Accuracy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">⚡</div>
+            <div class="stat-card-value" id="xp-display">0</div>
+            <div class="stat-card-label">XP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon">🏆</div>
+            <div class="stat-card-value" id="rank-display">#42</div>
+            <div class="stat-card-label">Rank</div>
+          </div>
+        </div>
+
+        <div class="top-bar">
+          <span>📊 Score: <span id="score">0</span></span>
+          <span>⏱️ <span id="timer">15</span>s</span>
+        </div>
+
+        <div class="progress">
+          <div id="progress-bar"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div class="answers">
+          <button class="answer" onclick="chooseAnswer(0)"></button>
+          <button class="answer" onclick="chooseAnswer(1)"></button>
+          <button class="answer" onclick="chooseAnswer(2)"></button>
+          <button class="answer" onclick="chooseAnswer(3)"></button>
+        </div>
+
+        <button id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div id="result-screen" class="screen">
+        <h2>🏆 Quiz Completed!</h2>
+        <div id="final-score"></div>
+        <p class="result-message" id="result-message"></p>
+        <button class="restart-btn" onclick="restartQuiz()">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="right-sidebar" id="right-sidebar">
+    <div class="sidebar-card">
+      <div class="trending-quiz">
+        <div class="trending-title">🔥 Trending Quizzes</div>
+        <div class="trending-item">Python Basics</div>
+        <div class="trending-item">Biology 101</div>
+        <div class="trending-item">History Facts</div>
+        <div class="trending-item">Math Tricks</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>📊 Your Stats</h3>
+      <div style="font-size: 0.9em; color: rgba(255, 255, 255, 0.7); padding: 10px 0;">
+        <div style="margin: 8px 0;"><span style="color: #a78bfa;">Quizzes Completed:</span> 24</div>
+        <div style="margin: 8px 0;"><span style="color: #60a5fa;">Best Streak:</span> 8</div>
+        <div style="margin: 8px 0;"><span style="color: #f43f5e;">Total XP:</span> 3420</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <a class="footer-link" href="#terms">Terms of Service</a>
+      <a class="footer-link" href="#privacy">Privacy Policy</a>
+      <a class="footer-link" href="#contact">Contact Us</a>
+    </div>
+    <div class="footer-section">
+      <a class="footer-link" href="#twitter">Twitter</a>
+      <a class="footer-link" href="#discord">Discord</a>
+      <a class="footer-link" href="#github">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    © 2026 QuizSphere. Gamify your learning. All rights reserved.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
